@@ -1,6 +1,8 @@
 ---
 name: LGTM Raycast issue metadata
-description: Synchronize shared labels and ensure additive owner assignment and issue labeling.
+description:
+  Synchronize shared labels and ensure additive owner assignment and issue
+  labeling.
 inputs:
   token:
     description: Caller-scoped token with issues write permission
