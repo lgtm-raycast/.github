@@ -5,12 +5,14 @@ name: AI Review
     types: [opened, synchronize, reopened, ready_for_review]
 permissions: {}
 concurrency:
-  group: community-ai-review-${{ github.event.pull_request.number || github.ref }}
+  group:
+    community-ai-review-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   ai-review:
     if: >-
-      github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.draft == false
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.draft == false
     uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-ai-review.yml@fb18d735ce4d4ddee6d109af60e724503d45cd2f # v0.119.0
     permissions:
       contents: read
@@ -18,7 +20,8 @@ jobs:
       actions: read
     secrets:
       LINTRO_REVIEW_APP_ID: ${{ secrets.LINTRO_REVIEW_APP_ID }}
-      LINTRO_REVIEW_APP_PRIVATE_KEY: ${{ secrets.LINTRO_REVIEW_APP_PRIVATE_KEY }}
+      LINTRO_REVIEW_APP_PRIVATE_KEY:
+        ${{ secrets.LINTRO_REVIEW_APP_PRIVATE_KEY }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
     with:
       egress-policy: block
