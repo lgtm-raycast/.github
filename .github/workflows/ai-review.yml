@@ -26,9 +26,7 @@ jobs:
     with:
       egress-policy: block
       runner-image: ubuntu-26.04
-      provider: anthropic
-      transport: cli
-      lintro-version: "0.173.1"
+      lintro-version: "0.184.0"
       blocking: true
       max-diff-lines: 0
       timeout-minutes: 30
