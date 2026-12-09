@@ -6,9 +6,8 @@ import json
 import subprocess  # nosec B404 - CompletedProcess fixtures and mocked calls only
 from typing import Any
 
-import pytest
-
-# The quality image omits test-only dependencies; test CI installs assertpy.
+# The quality image omits test-only dependencies; test CI installs pytest and assertpy.
+import pytest  # pylint: disable=import-error
 from assertpy import assert_that  # pylint: disable=import-error
 
 from scripts.github import metadata

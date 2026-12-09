@@ -5,27 +5,28 @@ name: AI Review
     types: [opened, synchronize, reopened, ready_for_review]
 permissions: {}
 concurrency:
-  group: community-ai-review-${{ github.event.pull_request.number || github.ref }}
+  group:
+    community-ai-review-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   ai-review:
     if: >-
-      github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.draft == false
-    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-ai-review.yml@8f0fd9339df5d30a529aa572ceb51345b8be33a0 # v0.79.2
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.draft == false
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-ai-review.yml@800c22f2e8d8f992a0084c64db651975242425b9 # v0.119.2
     permissions:
       contents: read
       pull-requests: read
       actions: read
     secrets:
       LINTRO_REVIEW_APP_ID: ${{ secrets.LINTRO_REVIEW_APP_ID }}
-      LINTRO_REVIEW_APP_PRIVATE_KEY: ${{ secrets.LINTRO_REVIEW_APP_PRIVATE_KEY }}
+      LINTRO_REVIEW_APP_PRIVATE_KEY:
+        ${{ secrets.LINTRO_REVIEW_APP_PRIVATE_KEY }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
     with:
       egress-policy: block
       runner-image: ubuntu-26.04
-      provider: anthropic
-      transport: cli
-      lintro-version: "0.173.1"
+      lintro-version: "0.184.0"
       blocking: true
       max-diff-lines: 0
       timeout-minutes: 30

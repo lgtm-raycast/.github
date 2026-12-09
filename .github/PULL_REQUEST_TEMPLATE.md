@@ -15,7 +15,8 @@
 
 ## Breaking Change
 
-- [ ] This PR contains a breaking change (`!` in title or `BREAKING CHANGE:` footer)
+- [ ] This PR contains a breaking change (`!` in title or `BREAKING CHANGE:`
+      footer)
 
 <!-- If breaking, describe the change and provide migration steps -->
 
@@ -40,7 +41,8 @@
 
 ## Checklist
 
-- [ ] PR title follows [Conventional Commits](https://www.conventionalcommits.org/)
+- [ ] PR title follows
+      [Conventional Commits](https://www.conventionalcommits.org/)
 - [ ] Documentation updated (if user-facing)
 - [ ] No new warnings or errors introduced
 - [ ] All checks pass; every actionable review thread is addressed and resolved

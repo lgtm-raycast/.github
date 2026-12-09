@@ -8,7 +8,7 @@ permissions: {}
 jobs:
   # runner-image support awaits the release of lgtm-hq/lgtm-ci#1204.
   label:
-    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-pr-labeler.yml@8f0fd9339df5d30a529aa572ceb51345b8be33a0 # v0.79.2
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-pr-labeler.yml@800c22f2e8d8f992a0084c64db651975242425b9 # v0.119.2
     with:
       egress-policy: block
     permissions:
@@ -16,7 +16,7 @@ jobs:
       pull-requests: write
   assign:
     if: github.event.action == 'opened'
-    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-pr-auto-assign.yml@8f0fd9339df5d30a529aa572ceb51345b8be33a0 # v0.79.2
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-pr-auto-assign.yml@800c22f2e8d8f992a0084c64db651975242425b9 # v0.119.2
     permissions:
       contents: read
       pull-requests: write
